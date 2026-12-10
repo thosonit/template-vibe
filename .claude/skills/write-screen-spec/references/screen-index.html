@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+Stage 3c · save as docs/screens/01_screen.html · browsable index of all screens, mirror of 01_screen.md.
+Rules:
+- One <section> per feature CODE, one table row per screen. Keep rows identical to 01_screen.md (same entries, status, links).
+- Status values: Draft (being written, not final), Approved (final, safe to implement against).
+- Use tokens from docs/design/theme.css. No ad-hoc colors, spacing or fonts.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screen Overview</title>
+    <style>
+      /* Replace with the tokens from docs/design/theme.css */
+      :root {
+        --primary: #1db954;
+        --on-primary: #0b0f0d;
+        --ink: #121212;
+        --ink-secondary: #4b4f4e;
+        --paper: #fafaf8;
+        --surface: #ffffff;
+        --surface-sunken: #f1f2f0;
+        --border: #e3e4e1;
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --space-sm: 8px;
+        --space-md: 16px;
+        --space-lg: 32px;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: var(--space-lg); background: var(--paper); color: var(--ink); font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 960px; margin: 0 auto; }
+      h1 { margin: 0 0 var(--space-lg); }
+      h2 { margin: var(--space-lg) 0 var(--space-sm); font-size: 1.125rem; }
+      table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+      th, td { text-align: left; padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+      th { color: var(--ink-secondary); font-weight: 600; background: var(--surface-sunken); }
+      a { color: var(--ink); }
+      a:hover, a:focus-visible { background: var(--primary); color: var(--on-primary); }
+      .status { display: inline-block; padding: 2px var(--space-sm); border-radius: var(--radius-sm); background: var(--surface-sunken); font-size: 0.75rem; font-weight: 600; }
+      .status[data-status="Approved"] { background: var(--primary); color: var(--on-primary); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Screen Overview</h1>
+
+      <!-- Repeat one section per feature CODE -->
+      <section aria-labelledby="code-feature">
+        <h2 id="code-feature">&lt;CODE&gt; — &lt;Feature area&gt;</h2>
+        <table>
+          <thead>
+            <tr><th>Screen</th><th>Status</th><th>Spec</th><th>Prototype</th></tr>
+          </thead>
+          <tbody>
+            <!-- One row per screen -->
+            <tr>
+              <td>&lt;CODE&gt; — &lt;Screen name&gt;</td>
+              <td><span class="status" data-status="Draft">Draft</span></td>
+              <td><a href="FEATURE-CODE-screen-name-00.screen.md">.screen.md</a></td>
+              <td><a href="FEATURE-CODE-screen-name-00.screen.html">.screen.html</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

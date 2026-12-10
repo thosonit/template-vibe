@@ -6,7 +6,7 @@
 
 ## 2. Prototype
 
-[AUTH-user-auth.html](./AUTH-user-auth.html)
+[AUTH-user-auth-00.screen.html](./AUTH-user-auth-00.screen.html)
 
 ## 3. Summary
 
@@ -25,7 +25,7 @@ Single screen where an existing, email-verified user authenticates with email + 
     - Submit button ("Log in")
   - Forgot password link (below the form)
 
-See [AUTH-user-auth.html](./AUTH-user-auth.html) for the visual reference — the prototype is the source of truth for exact spacing/styling.
+See [AUTH-user-auth-00.screen.html](./AUTH-user-auth-00.screen.html) for the visual reference — the prototype is the source of truth for exact spacing/styling.
 
 ## 5. Elements
 

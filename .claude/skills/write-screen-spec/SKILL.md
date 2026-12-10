@@ -1,6 +1,6 @@
 ---
 name: write-screen-spec
-description: Writes the screen documents for a feature (stage 3c) - one .screen.md spec plus a same-named .screen.html prototype per screen, derived from the feature spec and the design system, and registers each in docs/screens/01_screen.md as Draft. Use when the user asks to design screens, write a screen spec, build a screen prototype or mockup, or when stage 3b is done and 3c starts. Also use when a spec change affects an existing screen. Output is docs/screens/CODE-screen-name-00.screen.md + .screen.html.
+description: Writes the screen documents for a feature (stage 3c) - one .screen.md spec plus a same-named .screen.html prototype per screen, derived from the feature spec and the design system, and registers each in the screen index (01_screen.md and 01_screen.html) as Draft. Use when the user asks to design screens, write a screen spec, build a screen prototype or mockup, or when stage 3b is done and 3c starts. Also use when a spec change affects an existing screen. Output is docs/screens/FEATURE-CODE-screen-name-00.screen.md + .screen.html, plus the index docs/screens/01_screen.md + 01_screen.html.
 license: MIT
 ---
 
@@ -28,7 +28,7 @@ Ask about layout intent, copy, or behavior only where the spec is silent and the
 
 ### 4. Write the `.screen.md`
 
-Create `docs/screens/CODE-screen-name-00.screen.md` from `references/screen.md`. That template is the only format; do not invent another. `CODE` is the spec's feature code, `screen-name` is kebab-case, and `-00` is kept from the template (use the next number only for an alternate version of the same screen).
+Create `docs/screens/FEATURE-CODE-screen-name-00.screen.md` from `references/screen.md`. That template is the only format; do not invent another. `FEATURE-CODE` is the spec's `CODE` (e.g. `AUTH`), `screen-name` is kebab-case, and `-00` is kept from the template (use the next number only for an alternate version of the same screen).
 
 - **Layout:** element tree top to bottom, no styling values; the prototype owns those.
 - **Elements:** one row per interactive or data element, with the validation and the API field or spec rule it maps to.
@@ -57,7 +57,12 @@ Verify before reporting, with evidence rather than a read-through:
 3. Components and states match `design-system.html`, and nothing contradicts a `DESIGN.md` rule (list any rule you checked against).
 4. Every spec'd error and requirement for this screen appears in Elements or States.
 
-Then add an entry with `Status: Draft` to `docs/screens/01_screen.md`, under its `CODE` heading, using `references/screen-index.md`. Update the entry in place when a screen changes.
+Then register the screen as `Status: Draft` in both index files, under its `CODE` heading, and keep them in sync (same entries, status and links):
+
+- `docs/screens/01_screen.md`, from `references/screen-index.md`: one line per screen with links to its `.screen.md` and `.screen.html`.
+- `docs/screens/01_screen.html`, from `references/screen-index.html`: the same list as a browsable page with a row per screen (code, name, status, links to the `.md` and the prototype). Create it on the first screen; afterwards add or update the row in place.
+
+Update both entries in place when a screen changes.
 
 ### 7. Report
 

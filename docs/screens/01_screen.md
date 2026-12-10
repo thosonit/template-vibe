@@ -8,4 +8,4 @@ Status values:
 
 ## AUTH — Authentication
 
-- **AUTH — Login** — Status: Approved — [AUTH-user-auth.screen.md](AUTH-user-auth.screen.md)
+- **AUTH — Login** — Status: Approved — [AUTH-user-auth-00.screen.md](AUTH-user-auth-00.screen.md) · [prototype](AUTH-user-auth-00.screen.html)
