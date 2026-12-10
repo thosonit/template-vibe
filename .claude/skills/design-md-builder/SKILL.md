@@ -1,13 +1,13 @@
 ---
 name: design-md-builder
-description: Build, lint, fix, and export DESIGN.md files — Google's open format for describing a visual identity/design system (colors, typography, spacing, components) to AI coding agents. Use this skill whenever the user wants to create a design system file, a DESIGN.md, a brand style guide for AI agents, wants to define design tokens for their project, mentions "DESIGN.md", "design tokens for agents", or wants to export a design system to Tailwind/DTCG/tokens.json. Also use it if the user has an existing DESIGN.md they want validated, linted, fixed, or updated.
+description: Build, lint, fix, and export DESIGN.md files — Google's open format for describing a visual identity/design system (colors, typography, spacing, components) to AI coding agents. Use this skill whenever the user wants to create a design system file, a DESIGN.md, a brand style guide for AI agents, wants to define design tokens for their project, mentions "DESIGN.md", "design tokens for agents", or wants to export a design system to Tailwind/DTCG/tokens.json. Also generates the matching theme.css (tokens + per-state component CSS). Also use it if the user has an existing DESIGN.md they want validated, linted, fixed, or updated.
 ---
 
 # DESIGN.md Builder
 
 Build a `DESIGN.md` file that conforms to Google's open spec (`google-labs-code/design.md`, currently `version: alpha`) — a file describing a design system (design tokens + rationale) for AI coding agents to read and produce UI consistently.
 
-The workflow has 4 fixed steps. Don't skip the lint step — it's what guarantees the file is actually valid per spec, not just "looks right."
+The workflow has 5 fixed steps. Don't skip the lint step — it's what guarantees the file is actually valid per spec, not just "looks right."
 
 ## The template
 
@@ -67,7 +67,25 @@ After fixing, re-run lint to confirm `errors: 0`. Repeat up to a few times until
 
 Summarize the lint result briefly for the user (how many errors/warnings were fixed, what was kept and why) — don't paste the raw JSON into the response.
 
-## Step 4 — Export to other formats (only when requested)
+## Step 4 — Generate theme.css (always, after lint is clean)
+
+`theme.css` is the CSS twin of DESIGN.md: tokens as variables, plus one rule per component state, so UI code can use the system without re-deriving it. Run:
+
+```bash
+python3 scripts/build_theme_css.py designs/<slug>/DESIGN.md designs/<slug>/theme.css
+```
+
+It follows Google's DESIGN.md convention that each state is its own component entry:
+
+- Tokens become `:root` variables (`--color-*`, `--font-*`, `--tracking-*`, `--space-*`, `--control-*`, `--radius-*`, `--motion-*`), with `medium`/`expanded` grid overrides as `@media` blocks and a `.type-*` class per typography style.
+- Each component entry becomes a class. A state entry (`button-primary-hover`, `-pressed`, `-disabled`, `-loading`, `input-focus`, `input-error`, `chip-selected`, `pagination-item-current`, ...) becomes a selector on its base listing only the properties that differ: `.button-primary:hover`, `:active`, `:disabled`, `[aria-busy]`, plus an `.is-*` class for showcases. `checkbox`/`radio` map to `:checked` over their `-unchecked`/`-unselected` look.
+- Transitions use `motion.state-change` and switch off under `prefers-reduced-motion`.
+
+The script exits 1 if a `{token}` reference doesn't resolve: fix DESIGN.md, not the CSS.
+
+Then do the part the front matter can't carry: read the Components section and add what it states only in prose (for example input borders, focus ring, disabled opacity, loading spinner) **below the `END GENERATED` marker** in `theme.css`, using the token variables. Rules marked `/* same as base */` are states whose difference lives in that prose, so each one needs a hand-written rule. Re-running the script rewrites only the generated block and keeps everything below the marker.
+
+## Step 5 — Export to other formats (only when requested)
 
 Don't do this automatically unless the user asks, or already told you their stack in Step 1 (e.g. "I use Tailwind"). If that signal is there, you can proactively ask a short question like "Want me to export this to a Tailwind config too?" instead of exporting extra files unprompted. The `motion` block is ignored by exports.
 
@@ -75,7 +93,7 @@ Export commands:
 
 ```bash
 # Tailwind v4 (CSS @theme block) — most common for new projects
-npx -y @google/design.md export --format css-tailwind designs/<slug>/DESIGN.md > designs/<slug>/theme.css
+npx -y @google/design.md export --format css-tailwind designs/<slug>/DESIGN.md > designs/<slug>/tailwind.theme.css
 
 # Tailwind v3 (theme.extend JSON, used in tailwind.config.js)
 npx -y @google/design.md export --format json-tailwind designs/<slug>/DESIGN.md > designs/<slug>/tailwind.theme.json
@@ -97,4 +115,4 @@ npx -y @google/design.md diff DESIGN-v1.md DESIGN-v2.md 2>&1 | grep -v "npm erro
 - The format is currently `version: alpha` and may change. If the CLI returns an unexpected error that doesn't match `references/spec.md`, the package has likely been updated; run `npx -y @google/design.md spec --rules` to get the latest spec directly from the CLI instead of trusting the static doc alone.
 - No need to install the package beforehand — always use `npx -y @google/design.md ...`, it will fetch from the npm registry automatically.
 - If the user only wants to see/understand the spec and doesn't want a file created yet, you can answer directly from `references/spec.md` without running the CLI or creating a file.
-- The visual twin of a DESIGN.md is `designs/<slug>/design.html`, built by the `design-system-html-builder` skill. Offer it after the file is lint-clean.
+- The visual twin of a DESIGN.md is `designs/<slug>/design.html`, built by the `design-system-html-builder` skill. Offer it after the file is lint-clean. Keep `theme.css` in sync with every DESIGN.md change by re-running Step 4.
