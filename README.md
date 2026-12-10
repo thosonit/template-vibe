@@ -1,4 +1,4 @@
-	# Vibe Template
+# Vibe Template
 
 ## 1. Overview
 
@@ -64,7 +64,7 @@ Notes:
 
 ## 4. Skills
 
-Status: ✅ available · 🚧 not yet created.
+Status: ✅ available; — not shipped with the template.
 
 ### Repo skills (`.claude/skills/`)
 
@@ -83,7 +83,7 @@ Status: ✅ available · 🚧 not yet created.
 | `write-api-db-docs`          | 3d, 3e    | Update `docs/api/` and `docs/database/db.md` from the spec, reviewed       | ✅      |
 | `generate-testcases`         | 5a        | `CODE-feature-name.testcase.md` from specs and screens                     | ✅      |
 | `nextjs-code-review`         | 4d        | Next.js review against NEXT_ARCHITECTURE.md, spec and screens              | ✅      |
-| `deploy`                     | 6         | Written per project; the template does not ship one                        | 🚧      |
+| `deploy`                     | 6         | Written per project; the template does not ship one                        | —      |
 
 ### External skills (plugin / global)
 
