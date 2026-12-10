@@ -40,10 +40,10 @@ Per feature/task, work through the stages in order. Every task starts at stage 1
 | **1. Requirement**       | Collect           | `capture-requirement`                          | `docs/requirement/` file                                                |
 | **2. Plan**              | Brainstorm intent | `superpowers:brainstorming`                    | intent file + `Draft` entry in `01_plan.md`                             |
 | **3. Design** (require)  | 3a Architecture   | `superpowers:brainstorming`                    | `docs/architecture/<STACK>_ARCHITECTURE.md`                             |
-|                          | 3b Spec           | `superpowers:brainstorming`                    | `docs/specs/CODE-feature-name.spec.md` + `01_spec.md` entry             |
+|                          | 3b Spec           | `superpowers:brainstorming`, `write-spec`      | `docs/specs/CODE-feature-name.spec.md` + `01_spec.md` entry             |
 |                          | 3c Screens        | `superpowers:brainstorming`, `write-screen-spec` | `.screen.md` + `.screen.html` + `01_screen.md` entry                    |
-|                          | 3d API            | `superpowers:brainstorming`                    | `docs/api/api.md`, `endpoints/*.md`                                     |
-|                          | 3e Database       | `superpowers:brainstorming`                    | `docs/database/db.md`                                                   |
+|                          | 3d API            | `superpowers:brainstorming`, `write-api-db-docs` | `docs/api/api.md`, `endpoints/*.md`                                     |
+|                          | 3e Database       | `superpowers:brainstorming`, `write-api-db-docs` | `docs/database/db.md`                                                   |
 | **4. Build**             | 4a Define plan    | `superpowers:writing-plans` (or `planner`)     | `docs/superpowers/plans/YYYY-MM-DD-task-name.md`                        |
 |                          | 4b Implement      | `superpowers:executing-plans` (or `subagent-driven-development`) | working code; check off each plan step as it is done  |
 |                          | 4c Verify         | `superpowers:verification-before-completion`   | build/lint/typecheck passing, actually run                              |
