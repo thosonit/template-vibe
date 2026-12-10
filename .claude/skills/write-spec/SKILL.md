@@ -22,7 +22,7 @@ List the intent's Open questions plus anything the requirement leaves ambiguous 
 
 ### 3. Write the spec
 
-Create `docs/specs/CODE-feature-name.spec.md` from `.claude/skills/init-project/templates/spec.md`. That template is the only format: keep its sections and order, delete the ones that do not apply, add none. `CODE` is a short uppercase feature-area id, reused from existing specs in the area; `feature-name` is kebab-case. Updating an existing spec edits it in place.
+Create `docs/specs/CODE-feature-name.spec.md` from `references/spec.md`. That template is the only format: keep its sections and order, delete the ones that do not apply, add none. `CODE` is a short uppercase feature-area id, reused from existing specs in the area; `feature-name` is kebab-case. Updating an existing spec edits it in place.
 
 - **Summary:** two or three sentences, what and why.
 - **Scope:** in and out of scope; every out-of-scope item names where it lives ("separate spec") or that it is dropped.
@@ -57,6 +57,6 @@ Keep every rule, value and error that a developer or tester would otherwise have
 
 ### 6. Register and report
 
-Add or update the entry in `docs/specs/01_spec.md` with `Status: Draft`, using `.claude/skills/init-project/templates/spec-index.md` (one or two sentence overview, no duplicated detail). Update the entry in place when a spec changes; a changed Approved spec goes back to `Draft`.
+Add or update the entry in `docs/specs/01_spec.md` with `Status: Draft`, using `references/spec-index.md` (one or two sentence overview, no duplicated detail). Update the entry in place when a spec changes; a changed Approved spec goes back to `Draft`.
 
 Report briefly: the spec path, the review results (conflicts found and how they were resolved, what was trimmed), carried-forward Open Questions, and downstream docs that need updating. The spec stays `Draft` until the user reviews it; then set `Approved` and commit only when the user asks, following `.claude/rules/git-workflow.md`. Do not start 3c-3e or any build work.

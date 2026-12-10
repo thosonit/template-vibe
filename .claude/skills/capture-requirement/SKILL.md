@@ -20,7 +20,7 @@ Read the sources and check whether they hold one task or several unrelated ones.
 
 ### 3. Write the file
 
-Create `docs/requirement/YYYY-MM-DD-task-name.md` from `.claude/skills/init-project/templates/requirement.md`. That template is the only format; do not invent another. Use today's date and a kebab-case task name. If a file for the same task already exists, append the new input to it in place instead of creating a second one.
+Create `docs/requirement/YYYY-MM-DD-task-name.md` from `references/requirement.md`. That template is the only format; do not invent another. Use today's date and a kebab-case task name. If a file for the same task already exists, append the new input to it in place instead of creating a second one.
 
 - **Source / Type:** fill what the input states or clearly implies (`feature`, `change` or `bug`); leave a `?` for anything unknown and ask in step 4. Do not guess.
 - **Raw input:** one sub-heading per source (`### Pasted by user`, `### File: path`, `### Ticket: link`, `### Meeting: title, date`), each holding the content verbatim. Fix nothing: typos, contradictions, half sentences and the original language stay. For a file or screenshot that cannot be inlined, reference its path or link and transcribe any text in it. Do not copy binaries into `docs/`.

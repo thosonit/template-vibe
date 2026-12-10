@@ -28,7 +28,7 @@ Ask about layout intent, copy, or behavior only where the spec is silent and the
 
 ### 4. Write the `.screen.md`
 
-Create `docs/screens/CODE-screen-name-00.screen.md` from `.claude/skills/init-project/templates/screen.md`. That template is the only format; do not invent another. `CODE` is the spec's feature code, `screen-name` is kebab-case, and `-00` is kept from the template (use the next number only for an alternate version of the same screen).
+Create `docs/screens/CODE-screen-name-00.screen.md` from `references/screen.md`. That template is the only format; do not invent another. `CODE` is the spec's feature code, `screen-name` is kebab-case, and `-00` is kept from the template (use the next number only for an alternate version of the same screen).
 
 - **Layout:** element tree top to bottom, no styling values; the prototype owns those.
 - **Elements:** one row per interactive or data element, with the validation and the API field or spec rule it maps to.
@@ -41,7 +41,7 @@ Create `docs/screens/CODE-screen-name-00.screen.md` from `.claude/skills/init-pr
 
 Invoke the `frontend-design:frontend-design` skill first and build the prototype with it. It supplies the craft (hierarchy, spacing rhythm, typography, designed hover/focus/active states, no templated look); `docs/design/DESIGN.md` and `design-system.html` supply the identity. When they conflict, the design system wins: frontend-design may shape composition and polish within the system, never introduce a new palette, font, radius or component style.
 
-Create the same-named `.screen.html` from `.claude/skills/init-project/templates/screen.html`, following its header rules:
+Create the same-named `.screen.html` from `references/screen.html`, following its header rules:
 
 - Render the real screen at full viewport, with no doc-preview chrome.
 - Follow `DESIGN.md` strictly (principles, do's and don'ts, component rules). Copy tokens from `docs/design/theme.css`; build every component as shown in `design-system.html`, including its states. No ad-hoc colors, spacing, radii or fonts, and none of the template's placeholder values left over. If the screen needs a component or token the design system lacks, stop and ask the user whether to extend the design system first; do not improvise it in the prototype.
@@ -57,7 +57,7 @@ Verify before reporting, with evidence rather than a read-through:
 3. Components and states match `design-system.html`, and nothing contradicts a `DESIGN.md` rule (list any rule you checked against).
 4. Every spec'd error and requirement for this screen appears in Elements or States.
 
-Then add an entry with `Status: Draft` to `docs/screens/01_screen.md`, under its `CODE` heading, using `.claude/skills/init-project/templates/screen-index.md`. Update the entry in place when a screen changes.
+Then add an entry with `Status: Draft` to `docs/screens/01_screen.md`, under its `CODE` heading, using `references/screen-index.md`. Update the entry in place when a screen changes.
 
 ### 7. Report
 

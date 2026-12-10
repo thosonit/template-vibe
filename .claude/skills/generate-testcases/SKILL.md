@@ -31,7 +31,7 @@ Per requirement, list the functional, edge, error and state transition scenarios
 
 ### 3. Write the document
 
-Create `docs/test/CODE-feature-name.testcase.md` from `.claude/skills/init-project/templates/testcase.md`. That template is the only format; do not invent another (change the template if the format must change). If the file exists, extend it in place and keep existing IDs and results.
+Create `docs/test/CODE-feature-name.testcase.md` from `references/testcase.md`. That template is the only format; do not invent another (change the template if the format must change). If the file exists, extend it in place and keep existing IDs and results.
 
 - IDs: `<CODE>-F-001` functional, `-E-` edge, `-ERR-` error, `-ST-` state transition (optional `-SEC-`, `-PERF-`, `-A11Y-`). Unique, sequential per prefix.
 - Priority: High for critical paths and data integrity, Medium for normal flows, Low for cosmetic.
@@ -57,4 +57,4 @@ Reply in the user's language: total number of cases, breakdown per category, ass
 ## References
 
 - `references/testing-principles.md`: core principles, coverage requirements and design patterns
-- `.claude/skills/init-project/templates/testcase.md`: the document format
+- `references/testcase.md`: the document format

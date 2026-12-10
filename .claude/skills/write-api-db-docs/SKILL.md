@@ -22,14 +22,14 @@ List what the feature adds or changes: endpoints (grouped by resource, not by fe
 
 ### 3. Write the API docs (3d)
 
-- `docs/api/api.md` is created from `.claude/skills/init-project/templates/api.md` on the first loop: adapt its conventions to the project and confirm them with the user. Afterwards only add rows to the group table; change a convention only with the user's agreement, since it applies to every endpoint.
-- One `docs/api/endpoints/<group>.md` per resource group from `.claude/skills/init-project/templates/api-endpoint.md`. Extend an existing group file in place. Per endpoint: method and path, one-line purpose, request, success response, side effects, and one error line per status/code. Link the related spec at the top.
+- `docs/api/api.md` is created from `references/api.md` on the first loop: adapt its conventions to the project and confirm them with the user. Afterwards only add rows to the group table; change a convention only with the user's agreement, since it applies to every endpoint.
+- One `docs/api/endpoints/<group>.md` per resource group from `references/api-endpoint.md`. Extend an existing group file in place. Per endpoint: method and path, one-line purpose, request, success response, side effects, and one error line per status/code. Link the related spec at the top.
 - Use the `api.md` envelope and error format exactly; never redefine them per endpoint. Do not return sensitive fields, and keep error wording from leaking information the spec says must not leak.
 - Do not copy spec rules (limits, durations, flow) into endpoints beyond what a client needs to call them; link or name the spec rule instead.
 
 ### 4. Write the DB doc (3e)
 
-- `docs/database/db.md` is one shared doc, from `.claude/skills/init-project/templates/db.md` on the first loop and extended in place afterwards. Never create a per-feature file.
+- `docs/database/db.md` is one shared doc, from `references/db.md` on the first loop and extended in place afterwards. Never create a per-feature file.
 - Schema in DBML. Per table: primary key, `not null` and defaults, timestamps, foreign keys, indexes and unique constraints the spec needs, and a `Note` naming the spec that defines it. Types and naming follow existing tables.
 - `Notes` section: only what the schema cannot express (lifecycle, invariants, enum meanings, migration order, backfills, destructive changes).
 - Store only data some spec rule requires. Secrets and credentials are stored hashed or not at all, matching the spec's Security Notes.
